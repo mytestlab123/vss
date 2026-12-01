@@ -376,43 +376,64 @@
   
     
       <div class="content">
-      <p style="padding:12px;border:2px solid #c60;background:#fff6e8;color:#333">This contact form is not available yet. Nothing is sent.</p><form class="webform-submission-form webform-submission-add-form webform-submission-contact-form webform-submission-contact-add-form js-webform-submit-once js-webform-details-toggle webform-details-toggle" data-drupal-selector="webform-submission-contact-add-form" action="#" onsubmit="return false" method="post" id="webform-submission-contact-add-form" accept-charset="UTF-8">
+      <form class="webform-submission-form webform-submission-add-form webform-submission-contact-form webform-submission-contact-add-form js-webform-details-toggle webform-details-toggle" data-drupal-selector="webform-submission-contact-add-form" action="https://docs.google.com/forms/d/e/1FAIpQLSeH48c9hnlEr98DlMTFw6WY1gfujvEiIDWfvu49S-6nwqYsMw/formResponse" method="post" id="webform-submission-contact-add-form" accept-charset="UTF-8">
   
   <div class="js-form-item form-item js-form-type-textfield form-type-textfield js-form-item-name form-item-name">
       <label for="edit-name" class="js-form-required form-required">Your Name</label>
-        <input data-drupal-selector="edit-name" type="text" id="edit-name" name="name" value="" size="60" maxlength="255" class="form-text required" required="required" aria-required="true" />
+        <input data-drupal-selector="edit-name" type="text" id="edit-name" name="entry.17160622" value="" size="60" maxlength="255" class="form-text required" required="required" aria-required="true" />
 
         </div>
 <div class="js-form-item form-item js-form-type-email form-type-email js-form-item-email form-item-email">
       <label for="edit-email" class="js-form-required form-required">Your Email</label>
-        <input data-drupal-selector="edit-email" type="email" id="edit-email" name="email" value="" size="60" maxlength="254" class="form-email required" required="required" aria-required="true" />
+        <input data-drupal-selector="edit-email" type="email" id="edit-email" name="entry.1912968185" value="" size="60" maxlength="254" class="form-email required" required="required" aria-required="true" />
 
         </div>
 <div class="js-form-item form-item js-form-type-tel form-type-tel js-form-item-contact-number form-item-contact-number">
       <label for="edit-contact-number">Contact Number</label>
-        <input data-drupal-selector="edit-contact-number" type="tel" id="edit-contact-number" name="contact_number" value="" size="30" maxlength="128" class="form-tel" />
+        <input data-drupal-selector="edit-contact-number" type="tel" id="edit-contact-number" name="entry.1452161683" value="" size="30" maxlength="128" class="form-tel" />
 
         </div>
 <div class="js-form-item form-item js-form-type-textfield form-type-textfield js-form-item-subject form-item-subject">
       <label for="edit-subject" class="js-form-required form-required">Subject</label>
-        <input data-drupal-selector="edit-subject" type="text" id="edit-subject" name="subject" value="" size="60" maxlength="255" class="form-text required" required="required" aria-required="true" />
+        <input data-drupal-selector="edit-subject" type="text" id="edit-subject" name="entry.1293146529" value="" size="60" maxlength="255" class="form-text required" required="required" aria-required="true" />
 
         </div>
 <div class="js-form-item form-item js-form-type-textarea form-type-textarea js-form-item-message form-item-message">
       <label for="edit-message" class="js-form-required form-required">Message</label>
         <div class="form-textarea-wrapper">
-  <textarea data-drupal-selector="edit-message" id="edit-message" name="message" rows="5" cols="60" class="form-textarea required resize-vertical" required="required" aria-required="true"></textarea>
+  <textarea data-drupal-selector="edit-message" id="edit-message" name="entry.1342105005" rows="5" cols="60" class="form-textarea required resize-vertical" required="required" aria-required="true"></textarea>
 </div>
 
         </div>
-<div data-drupal-selector="edit-actions" class="form-actions webform-actions js-form-wrapper form-wrapper" id="edit-actions"><input class="webform-button--submit button button--primary js-form-submit form-submit" data-drupal-selector="edit-actions-submit" type="submit" disabled id="edit-actions-submit" name="op" value="Send message" />
+<div data-drupal-selector="edit-actions" class="form-actions webform-actions js-form-wrapper form-wrapper" id="edit-actions"><input class="webform-button--submit button button--primary js-form-submit form-submit" data-drupal-selector="edit-actions-submit" type="submit" id="edit-actions-submit" name="op" value="Send message" />
 
 </div>
 
-<input data-drupal-selector="edit-webform-submission-contact-add-form" type="hidden" name="form_id" value="webform_submission_contact_add_form" />
+
 
   
-</form>
+<input type="text" name="vss_hp" value="" tabindex="-1" autocomplete="off" data-lpignore="true" aria-hidden="true" style="position:absolute;left:-9999px"></form>
+<p id="contact-status" role="status" hidden style="padding:12px;border:2px solid #c60;background:#fff6e8;color:#333"></p>
+<p style="font-size:0.85em;color:#555">Messages are sent through Google Forms. If sending does not work, <a href="https://docs.google.com/forms/d/e/1FAIpQLSeH48c9hnlEr98DlMTFw6WY1gfujvEiIDWfvu49S-6nwqYsMw/viewform">open the form on Google</a>.</p>
+<script>
+(function () {
+  var form = document.getElementById('webform-submission-contact-add-form');
+  var note = document.getElementById('contact-status');
+  var button = form.querySelector('[type="submit"]');
+  function say(text) { note.textContent = text; note.hidden = false; }
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    if (form.elements.vss_hp.value) { return; }
+    button.disabled = true;
+    say('Sending...');
+    fetch(form.action, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(new FormData(form)) })
+      .then(function () { form.reset(); say('Thank you. Your message has been sent.'); })
+      .catch(function () { say('Sorry, the message was not sent. Please try again.'); })
+      .then(function () { button.disabled = false; });
+  });
+})();
+</script>
+
 
     </div>
   </div>
